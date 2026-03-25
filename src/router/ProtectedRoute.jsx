@@ -7,10 +7,8 @@ const ROLE_ROUTES = {
   STUDENT: '/student/dashboard',
 }
 
-// Protege rutas que requieren autenticación
 export function ProtectedRoute() {
   const { user } = useAuth()
-  // Verificación doble: estado React + localStorage
   const token = localStorage.getItem('token')
 
   if (!user && !token) {
@@ -19,7 +17,6 @@ export function ProtectedRoute() {
   return <Outlet />
 }
 
-// Ruta pública — si ya estás logueado, redirige al dashboard de tu rol
 export function PublicRoute() {
   const { user } = useAuth()
   const token = localStorage.getItem('token')

@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { authService } from '../api/authService'
 
-// Flujo 3 pasos: solicitar → verificar OTP → resetear contraseña
 export default function RecoverPage() {
   const navigate = useNavigate()
   const [step, setStep] = useState(1)
@@ -55,7 +54,7 @@ export default function RecoverPage() {
     <div style={{ minHeight: '100vh', background: 'var(--utez-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
       <div style={{ width: '100%', maxWidth: 440 }}>
 
-        {/* Indicador de pasos */}
+        {}
         <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginBottom: '1.5rem' }}>
           {stepLabels.map((label, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -76,7 +75,7 @@ export default function RecoverPage() {
           ))}
         </div>
 
-        {/* Tarjeta */}
+        {}
         <div style={{
           background: 'var(--utez-blue-form)',
           borderRadius: 16, padding: '2rem',
@@ -102,7 +101,7 @@ export default function RecoverPage() {
             </div>
           )}
 
-          {/* Paso 1 */}
+          {}
           {step === 1 && (
             <form onSubmit={handleStep1}>
               <label style={lbl}>Correo electrónico</label>
@@ -114,7 +113,7 @@ export default function RecoverPage() {
             </form>
           )}
 
-          {/* Paso 2 */}
+          {}
           {step === 2 && (
             <form onSubmit={handleStep2}>
               <label style={lbl}>Código OTP (4 dígitos)</label>
@@ -124,7 +123,7 @@ export default function RecoverPage() {
                 style={{ ...inp, fontSize: '2rem', textAlign: 'center', letterSpacing: '0.5rem' }}
               />
               <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
-                💡 El código aparece en la consola de IntelliJ durante desarrollo.
+                 El código aparece en la consola de IntelliJ durante desarrollo.
               </p>
               <button type="submit" disabled={loading} style={btn}>
                 {loading ? 'Verificando...' : 'Verificar código →'}
@@ -132,7 +131,7 @@ export default function RecoverPage() {
             </form>
           )}
 
-          {/* Paso 3 */}
+          {}
           {step === 3 && (
             <form onSubmit={handleStep3}>
               <label style={lbl}>Nueva contraseña</label>

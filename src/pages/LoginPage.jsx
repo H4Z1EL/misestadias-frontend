@@ -16,13 +16,13 @@ export default function LoginPage() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#fff' }}>
 
-      {/* ── HERO ── */}
+      {}
       <div style={{
         position: 'relative',
         height: '48vh', minHeight: 220,
         background: '#b0bec5',
-        // Para agregar tu imagen: descomenta la línea de abajo
-        // backgroundImage: "url('/src/assets/hero-login.jpg')",
+        // Imagen
+        backgroundImage: "url('/src/assets/2.jpeg')",
         backgroundSize: 'cover', backgroundPosition: 'center',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>
@@ -42,11 +42,11 @@ export default function LoginPage() {
           </p>
         </div>
         <span style={{ position: 'absolute', bottom: 8, right: 12, fontSize: 11, color: 'rgba(0,0,0,0.25)', fontStyle: 'italic' }}>
-          hero-login.jpg
+
         </span>
       </div>
 
-      {/* ── SECCIÓN AZUL CON FORMULARIO ── */}
+      {}
       <div style={{
         flex: 1, background: '#1a6b9a',
         display: 'flex', flexDirection: 'column',
@@ -72,7 +72,7 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
 
-            {/* Email */}
+            {}
             <div>
               <label style={lbl}>Correo electrónico</label>
               <input
@@ -85,7 +85,7 @@ export default function LoginPage() {
               />
             </div>
 
-            {/* Contraseña */}
+            {}
             <div>
               <label style={lbl}>Contraseña</label>
               <div style={{ position: 'relative' }}>
@@ -108,12 +108,12 @@ export default function LoginPage() {
                     color: '#64748b',
                   }}
                 >
-                  {showPassword ? '🙈' : '👁'}
+                  {showPassword ? '🙈' : '🙉'}
                 </button>
               </div>
             </div>
 
-            {/* Error */}
+            {}
             {error && (
               <div style={{
                 background: '#fee2e2', border: '1px solid #fca5a5',
@@ -127,7 +127,7 @@ export default function LoginPage() {
           </form>
         </div>
 
-        {/* Botón fuera de la tarjeta */}
+        {}
         <button
           onClick={handleSubmit}
           disabled={loading}
@@ -147,7 +147,7 @@ export default function LoginPage() {
           {loading ? 'Verificando...' : 'Ingresar'}
         </button>
 
-        {/* Link recuperar contraseña */}
+        {}
         <Link
           to="/recover"
           style={{ marginTop: '1rem', color: 'rgba(255,255,255,0.75)', fontSize: '0.875rem', textDecoration: 'none' }}

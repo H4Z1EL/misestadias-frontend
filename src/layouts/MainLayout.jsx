@@ -70,7 +70,7 @@ export default function MainLayout() {
       <div style={{
         position: 'relative', height: 120,
         background: '#b0bec5',
-        // backgroundImage: "url('/src/assets/hero-dashboard.jpg')",
+        backgroundImage: "url('/src/assets/1.jpeg')",
         backgroundSize: 'cover', backgroundPosition: 'center',
         display: 'flex', alignItems: 'center', padding: '0 2rem',
       }}>
@@ -78,7 +78,7 @@ export default function MainLayout() {
           Mis estadías
         </h2>
         <span style={{ position: 'absolute', bottom: 6, right: 12, fontSize: 11, color: 'rgba(0,0,0,0.25)', fontStyle: 'italic' }}>
-          hero-dashboard.jpg
+
         </span>
       </div>
 
