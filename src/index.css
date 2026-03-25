@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+/* ── Paleta UTEZ extraída de los prototipos ── */
+:root {
+  --utez-blue: #1a6b9a;           /* azul principal — navbar, botones, títulos */
+  --utez-blue-dark: #0f4c73;      /* azul oscuro — hover, sección login */
+  --utez-blue-light: #e8f4fd;     /* azul muy claro — fondos hover */
+  --utez-blue-form: #b8cdd8;      /* azul grisáceo — fondo tarjeta login */
+  --utez-sand: #f5efe6;           /* arena/crema — fondo de cards e inputs */
+  --utez-sand-dark: #e8ddd0;      /* arena más oscura — bordes cards */
+  --utez-gold: #c8953a;           /* dorado — acentos secundarios */
+
+  /* Superficies */
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+
+  /* Texto */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  /* Bordes y sombras */
+  --border: #e2e8f0;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif { font-family: 'Instrument Serif', serif; }
