@@ -9,7 +9,10 @@ import AdvisorDashboard from '../pages/advisor/AdvisorDashboard'
 import StudentsPage from '../pages/advisor/StudentsPage'
 import StudentDetailPage from '../pages/advisor/StudentDetailPage'
 import ActivityDetailPage from '../pages/shared/ActivityDetailPage'
+import AssignActivityPage from '../pages/advisor/AssignActivityPage'
+import ProfilePage from '../pages/shared/ProfilePage'
 
+// Placeholder para módulos siguientes
 const ComingSoon = ({ title }) => (
   <div style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
     <p style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}></p>
@@ -22,43 +25,43 @@ export default function AppRouter() {
   return (
     <Routes>
 
-      {}
+      {/* Raíz → login */}
       <Route path="/" element={<Navigate to="/login" replace />} />
 
-      {}
+      {/* ── RUTAS PÚBLICAS ── */}
       <Route element={<PublicRoute />}>
         <Route path="/login" element={<LoginPage />} />
       </Route>
 
-      {}
+      {/* Recuperar contraseña — pública (no tiene token) */}
       <Route path="/recover" element={<RecoverPage />} />
 
-      {}
+      {/* ── RUTAS PROTEGIDAS CON LAYOUT ── */}
       <Route element={<ProtectedRoute />}>
         <Route element={<MainLayout />}>
 
-          {}
+          {/* ADMIN */}
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/users"     element={<ComingSoon title="Gestión de Usuarios" />} />
 
-          {}
+          {/* ADVISOR */}
           <Route path="/advisor/dashboard" element={<AdvisorDashboard />} />
           <Route path="/advisor/students"           element={<StudentsPage />} />
           <Route path="/advisor/students/:userId"   element={<StudentDetailPage />} />
-          <Route path="/advisor/assign"    element={<ComingSoon title="Asignar Actividades" />} />
+          <Route path="/advisor/assign"    element={<AssignActivityPage />} />
 
-          {}
+          {/* STUDENT */}
           <Route path="/student/dashboard"   element={<ComingSoon title="Mi Dashboard" />} />
           <Route path="/student/activities"  element={<ComingSoon title="Mis Actividades" />} />
 
-          {}
-          <Route path="/profile"             element={<ComingSoon title="Mi Perfil" />} />
+          {/* COMPARTIDAS */}
+          <Route path="/profile"             element={<ProfilePage />} />
           <Route path="/activities/:activityId"     element={<ActivityDetailPage />} />
 
         </Route>
       </Route>
 
-      {}
+      {/* Cualquier ruta desconocida → login */}
       <Route path="*" element={<Navigate to="/login" replace />} />
 
     </Routes>
