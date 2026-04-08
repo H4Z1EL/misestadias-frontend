@@ -1,10 +1,10 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: '/api',
-  headers: {
-    'Content-Type': 'application/json',
-  },
+    baseURL: 'http://129.146.137.202:8080/api',  // ← producción
+    headers: {
+        'Content-Type': 'application/json',
+    },
 })
 
 api.interceptors.request.use(

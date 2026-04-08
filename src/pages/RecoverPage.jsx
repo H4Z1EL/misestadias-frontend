@@ -8,6 +8,7 @@ export default function RecoverPage() {
   const [email, setEmail] = useState('')
   const [code, setCode] = useState('')
   const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
@@ -17,7 +18,7 @@ export default function RecoverPage() {
     setLoading(true); setError('')
     try {
       await authService.recoverPassword(email)
-      setSuccess('Si el email existe, recibirás un código. Revisa la consola del servidor.')
+      setSuccess('Si el email existe, recibirás un código.')
       setStep(2)
     } catch {
       setError('Error al enviar el código.')
@@ -38,7 +39,19 @@ export default function RecoverPage() {
 
   const handleStep3 = async (e) => {
     e.preventDefault()
-    setLoading(true); setError('')
+    setError('')
+
+    // Validar que las contraseñas coincidan
+    if (newPassword !== confirmPassword) {
+      setError('Las contraseñas no coinciden.')
+      return
+    }
+    if (newPassword.length < 4) {
+      setError('La contraseña debe tener al menos 4 caracteres.')
+      return
+    }
+
+    setLoading(true)
     try {
       await authService.resetPassword(email, code, newPassword)
       setSuccess('¡Contraseña actualizada! Redirigiendo...')
@@ -54,32 +67,31 @@ export default function RecoverPage() {
     <div style={{ minHeight: '100vh', background: 'var(--utez-blue)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
       <div style={{ width: '100%', maxWidth: 440 }}>
 
-        {}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginBottom: '1.5rem' }}>
+        {/* Indicador de pasos */}
+        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}>
           {stepLabels.map((label, i) => (
-            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <div style={{
                 width: 28, height: 28, borderRadius: '50%',
                 background: step > i + 1 ? '#16a34a' : step === i + 1 ? '#fff' : 'rgba(255,255,255,0.3)',
                 color: step === i + 1 ? 'var(--utez-blue)' : '#fff',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '0.8rem', fontWeight: 700,
+                fontSize: '0.8rem', fontWeight: 700, flexShrink: 0,
               }}>
                 {step > i + 1 ? '✓' : i + 1}
               </div>
-              <span style={{ fontSize: '0.75rem', color: step === i + 1 ? '#fff' : 'rgba(255,255,255,0.5)' }}>
+              <span style={{ fontSize: '0.72rem', color: step === i + 1 ? '#fff' : 'rgba(255,255,255,0.5)', whiteSpace: 'nowrap' }}>
                 {label}
               </span>
-              {i < 2 && <span style={{ color: 'rgba(255,255,255,0.3)', margin: '0 4px' }}>→</span>}
+              {i < 2 && <span style={{ color: 'rgba(255,255,255,0.3)', margin: '0 2px' }}>→</span>}
             </div>
           ))}
         </div>
 
-        {}
+        {/* Tarjeta */}
         <div style={{
-          background: 'var(--utez-blue-form)',
-          borderRadius: 16, padding: '2rem',
-          boxShadow: '0 20px 40px rgba(0,0,0,0.3)',
+          background: 'var(--utez-blue-form)', borderRadius: 16,
+          padding: '2rem', boxShadow: '0 20px 40px rgba(0,0,0,0.3)',
         }}>
           <h2 style={{ fontWeight: 700, fontSize: '1.2rem', marginBottom: '0.25rem', color: 'var(--text-primary)' }}>
             Recuperar contraseña
@@ -101,7 +113,7 @@ export default function RecoverPage() {
             </div>
           )}
 
-          {}
+          {/* Paso 1 */}
           {step === 1 && (
             <form onSubmit={handleStep1}>
               <label style={lbl}>Correo electrónico</label>
@@ -113,7 +125,7 @@ export default function RecoverPage() {
             </form>
           )}
 
-          {}
+          {/* Paso 2 */}
           {step === 2 && (
             <form onSubmit={handleStep2}>
               <label style={lbl}>Código OTP (4 dígitos)</label>
@@ -123,7 +135,7 @@ export default function RecoverPage() {
                 style={{ ...inp, fontSize: '2rem', textAlign: 'center', letterSpacing: '0.5rem' }}
               />
               <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
-                 El código aparece en la consola de IntelliJ durante desarrollo.
+                💡 El código aparece en la consola de IntelliJ durante desarrollo.
               </p>
               <button type="submit" disabled={loading} style={btn}>
                 {loading ? 'Verificando...' : 'Verificar código →'}
@@ -131,20 +143,45 @@ export default function RecoverPage() {
             </form>
           )}
 
-          {}
+          {/* Paso 3 — con confirmación de contraseña */}
           {step === 3 && (
             <form onSubmit={handleStep3}>
               <label style={lbl}>Nueva contraseña</label>
-              <input type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)}
-                placeholder="Mínimo 4 caracteres" required minLength={4} style={inp} />
+              <input
+                type="password" value={newPassword}
+                onChange={e => setNewPassword(e.target.value)}
+                placeholder="Mínimo 4 caracteres" required
+                style={{ ...inp, borderColor: error && error.includes('coinciden') ? '#dc2626' : '#d4c5b0' }}
+              />
+
+              <label style={{ ...lbl, marginTop: '0.75rem' }}>Confirmar contraseña</label>
+              <input
+                type="password" value={confirmPassword}
+                onChange={e => setConfirmPassword(e.target.value)}
+                placeholder="Repite la contraseña" required
+                style={{ ...inp, borderColor: error && error.includes('coinciden') ? '#dc2626' : '#d4c5b0' }}
+              />
+
+              {/* Indicador visual de coincidencia */}
+              {confirmPassword && (
+                <p style={{
+                  fontSize: '0.78rem', marginBottom: '0.75rem',
+                  color: newPassword === confirmPassword ? '#16a34a' : '#dc2626',
+                }}>
+                  {newPassword === confirmPassword ? '✓ Las contraseñas coinciden' : '✗ Las contraseñas no coinciden'}
+                </p>
+              )}
+
               <button type="submit" disabled={loading} style={btn}>
                 {loading ? 'Guardando...' : 'Guardar contraseña ✓'}
               </button>
             </form>
           )}
 
-          <button onClick={() => navigate('/login')}
-            style={{ width: '100%', marginTop: '0.75rem', background: 'transparent', border: 'none', color: 'var(--text-secondary)', fontSize: '0.85rem', cursor: 'pointer' }}>
+          <button
+            onClick={() => navigate('/login')}
+            style={{ width: '100%', marginTop: '0.75rem', background: 'transparent', border: 'none', color: 'var(--text-secondary)', fontSize: '0.85rem', cursor: 'pointer' }}
+          >
             ← Volver al login
           </button>
         </div>
@@ -155,7 +192,7 @@ export default function RecoverPage() {
 
 const lbl = { display: 'block', fontSize: '0.8rem', fontWeight: 500, marginBottom: 4, color: 'var(--text-secondary)' }
 const inp = {
-  width: '100%', background: 'var(--utez-sand)', border: '1px solid var(--utez-sand-dark)',
+  width: '100%', background: 'var(--utez-sand)', border: '1px solid #d4c5b0',
   borderRadius: 8, padding: '0.65rem 0.85rem', fontSize: '0.9rem',
   outline: 'none', marginBottom: '1rem', color: 'var(--text-primary)',
 }
